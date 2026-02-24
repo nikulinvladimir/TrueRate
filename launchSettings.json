@@ -1,0 +1,17 @@
+{
+  "profiles": {
+    "Docker Compose": {
+      "commandName": "DockerCompose",
+      "commandVersion": "1.0",
+      "serviceActions": {
+        "truerate.userservice.api": "StartDebugging",
+        "truerate.updatecurrenybackgroundservice": "StartDebugging",
+        "truerate.financeservice.api": "StartDebugging",
+        "truerate.gateway.api": "StartDebugging",
+        //"truerate.databasemigration.api": "StartDebugging",
+        "truerate.test": "StartDebugging",
+        "truerate.migrations": "StartDebugging"
+      }
+    }
+  }
+}

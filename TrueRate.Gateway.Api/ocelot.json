@@ -1,0 +1,54 @@
+﻿{
+  "Routes": [
+    {
+      "DownstreamPathTemplate": "/api/{everything}",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [
+        {
+          "Host": "users.api",
+          "Port": 8080
+        }
+      ],
+      "UpstreamPathTemplate": "/users/{everything}",
+      "UpstreamHttpMethod": [ "POST" ],
+      "SwaggerKey": "usersKey"
+    },
+    {
+      "DownstreamPathTemplate": "/api/{everything}",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [
+        {
+          "Host": "finance.api",
+          "Port": 8080
+        }
+      ],
+      "UpstreamPathTemplate": "/finance/{everything}",
+      "UpstreamHttpMethod": [ "GET", "POST", "DELETE" ],
+      "SwaggerKey": "financeKey"
+    }
+  ],
+  "SwaggerEndPoints": [
+    {
+      "Key": "usersKey",
+      "TransformByOcelotConfig": true,
+      "Config": [
+        {
+          "Name": "User service",
+          "Version": "v1",
+          "Url": "http://users.api:8080/swagger/v1/swagger.json"
+        }
+      ]
+    },
+    {
+      "Key": "financeKey",
+      "TransformByOcelotConfig": true,
+      "Config": [
+        {
+          "Name": "Finance service",
+          "Version": "v1",
+          "Url": "http://finance.api:8080/swagger/v1/swagger.json"
+        }
+      ]
+    }
+  ]
+}
